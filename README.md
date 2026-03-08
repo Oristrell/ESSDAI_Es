@@ -1,2 +1,2 @@
 # ESSDAI_Es
-EULAR Score d'activitat de la Malaltia de Sjögren
+EULAR Score de actividad de la Enfermedad de Sjögren
