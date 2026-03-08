@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ESSDAI Calculator</title>
+
+<style>
+body {
+  background-color: #87CEEB;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.container {
+  background-color: #fffde7;
+  width: 900px;
+  max-width: 95%;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  margin: 0 auto;
+}
+
+.title-wrapper { text-align: center; }
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  color: #3366cc;
+  border: 2px solid #3366cc;
+  border-radius: 8px;
+  background-color: #e6f0ff;
+  padding: 15px 25px;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.logo { max-width: 60px; height: auto; }
+
+.inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.section { margin-bottom: 25px; }
+
+.section h3 {
+  margin-bottom: 10px;
+  color: #3366cc;
+  text-decoration: underline;
+}
+
+.item {
+  margin-bottom: 20px;
+}
+
+.item-label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 12px; 
+  flex: 1;
+}
+
+.checkbox-group label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start; 
+  font-size: 13px;
+  line-height: 1.2;   
+  gap: 5px;
+  word-break: break-word;
+}
+
+.options-column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.option input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 2px; /* fine-tune vertical alignment */
+}
+
+/* optional: offset the 4th option to the right */
+.option.offset {
+  margin-left: 30px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-right: 10px;
+  background-color: #3366cc;
+  color: white;
+}
+
+button:hover { opacity: 0.85; }
+
+.result {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.reference {
+  font-size: 12px;
+  margin-top: 40px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title-wrapper">
+    <div class="title">
+      <img src="LogOM5.png" alt="Logo" class="logo">
+      <H1>Índice de Actividad de la Enfermedad de Sjögren (ESSDAI)</h1>
+    </div>
+  </div>
+
+<!-- Constitutional -->
+
+<div class="item">
+<div class="item-label">Fiebre / Pérdida de peso</div>
+
+<label class="option"><input type="radio" name="constitutional" value="0"> No fiebre / no pérdida de peso</label>
+<label class="option"><input type="radio" name="constitutional" value="3"> Fiebre ≤38.5°C (excluyendo infección) o pérdida de peso 5–10%</label>
+<label class="option"><input type="radio" name="constitutional" value="6"> Fiebre >38.5°C (excluyendo infección) o pérdida de peso >10%</label>
+
+</div>
+
+<!-- Lymphadenopathy -->
+
+<div class="item">
+<div class="item-label">Linfadenopatía (excluyendo infección)</div>
+
+<label class="option"><input type="radio" name="lymph" value="0"> No linfadenopatías</label>
+<label class="option"><input type="radio" name="lymph" value="4"> Linfadenopatías &lt;2 cm (o inguinales <3cm)</label>
+<label class="option"><input type="radio" name="lymph" value="8"> Linfadenopatías ≥2 cm o esplenomegalia</label>
+<label class="option"><input type="radio" name="lymph" value="12"> Neoplasia linfoproliferativa B</label>
+
+</div>
+
+<!-- Glandular -->
+
+<div class="item">
+<div class="item-label">Glandular (excluyendo infección o litiasis)</div>
+
+<label class="option"><input type="radio" name="glandular" value="0"> No tumefacción glandular</label>
+<label class="option"><input type="radio" name="glandular" value="2"> Aumento de la parótida ≤3 cm o leve tumefacción  submandibular/lagrimal</label>
+<label class="option"><input type="radio" name="glandular" value="4"> Parótida >3 cm o importante tumefacción submandibular/lagrimal </label>
+
+</div>
+
+<!-- Articular -->
+
+<div class="item">
+<div class="item-label">Articular (excluye artrosis)</div>
+
+<label class="option"><input type="radio" name="articular" value="0"> No afectación articular</label>
+<label class="option"><input type="radio" name="articular" value="2"> Artralgias en manos, muñecas, tobillos o pies, con rigidez matinal >30min</label>
+<label class="option"><input type="radio" name="articular" value="4"> Sinovitis en 1-5 articulaciones (de un contaje total de 28)</label>
+<label class="option"><input type="radio" name="articular" value="6"> Sinovitis en ≥6 articulaciones (de un contaje total de 28)</label>
+
+</div>
+
+<!-- Cutaneous -->
+
+<div class="item">
+<div class="item-label">Cutáneo</div>
+
+<label class="option"><input type="radio" name="cutaneous" value="0"> No afectación cutánea</label>
+<label class="option"><input type="radio" name="cutaneous" value="3"> Eritema multiforme</label>
+<label class="option"><input type="radio" name="cutaneous" value="6"> Púrpura cutánea limitada o urticaria-vasculitis</label>
+<label class="option"><input type="radio" name="cutaneous" value="9"> Vasculitis cutánea difusa</label>
+
+</div>
+
+<!-- Pulmonary -->
+
+<div class="item">
+<div class="item-label">Pulmonar</div>
+
+<label class="option"><input type="radio" name="pulmonary" value="0"> No afectación pulmonar</label>
+<label class="option"><input type="radio" name="pulmonary" value="5"> Tos persistente  (con RX normal), o enfermedad intersticial con tests de función respiratoria normal</label>
+<label class="option"><input type="radio" name="pulmonary" value="10"> Enfermedad intersticial pulmonar moderada con dísnea de esfuerzo, o DLCO 40-70%, o FVC 60-80%</label>
+<label class="option"><input type="radio" name="pulmonary" value="15"> Enfermedad pulmonar activa con dísnea de reposo, o DLCO < 40%, o FVC < 60%</label>
+
+</div>
+
+<!-- Renal -->
+
+<div class="item">
+<div class="item-label">Renal</div>
+
+<label class="option"><input type="radio" name="renal" value="0"> No afectación renal (proteinuria < 0.5g/d, no hematuria, ni leucocituria, ni acidosis)</label>
+<label class="option"><input type="radio" name="renal" value="5"> Afectación renal limitada (acidosis tubular sin insuficiencia renal, proteinuria 0.5-1g/d sin hematuria ni insuficiencia renal)</label>
+<label class="option"><input type="radio" name="renal" value="10"> Afectación renal moderada (acidosis tubular con filtrado < 60ml/min, proteinuria 1-1.5g/d sin hematuria ni insuficiencia renal, o glomerulonefritis extramembranosa, o infiltrado linfoide intersticial)</label>
+<label class="option"><input type="radio" name="renal" value="15"> Enfermedad renal severa (proteinuria > 1.5g/d, o hematuria, o insuficiencia renal (filtrat < 60ml/min), o glomerulonefritis proliferativa, o afectación renal relacionada con crioglobulinemia)</label>
+
+</div>
+
+<!-- Muscular -->
+
+<div class="item">
+<div class="item-label">Muscular (excluye la debilidad por esteroides)</div>
+
+<label class="option"><input type="radio" name="muscular" value="0"> No afectación muscular</label>
+<label class="option"><input type="radio" name="muscular" value="6"> Miositis activa leve (EMG o biopsia anormal, sin debilidad y con  CK < valores normales*2)</label>
+<label class="option"><input type="radio" name="muscular" value="12"> Miositis activa moderada (EMG o biopsia anormal,  con debilidad 4/5 o    CK < valores normales*4)</label>
+<label class="option"><input type="radio" name="muscular" value="18"> Miositis altamente activa (EMG o biopsia anormal, con debilidad < 4/5 o    CK > valores normales*4)</label>
+
+</div>
+
+<!-- PNS -->
+
+<div class="item">
+<div class="item-label">Sistema nervioso periférico</div>
+
+<label class="option"><input type="radio" name="pns" value="0"> No afectación del Sistema nervioso periférico</label>
+<label class="option"><input type="radio" name="pns" value="5"> Afectación leve del Sistema nervioso periférico (polineuropatía axonal sensitiva pura objectivada con estudios de velocidad de conducción, o neuralgia del trigémino)</label>
+<label class="option"><input type="radio" name="pns" value="10"> Afectación moderada del Sistema nervioso periférico (polineuropatía axonal sensitivo-motora objectivada con estudios de velocidad de conducción con déficit motor 4/5, o polineuropatía axonal sensitiva pura con vasculitis crioglobulinémica, o ganglionopatía con ataxia leve-moderada, o CIDP con déficit motor 4/5, o afectación de nervio cranial (no trigémino)</label>
+<label class="option"><input type="radio" name="pns" value="15"> Afectación severa del Sistema nervioso periférico (polineuropatía axonal sensitivo-motora con déficit motor < 4/5, o afectación del sistema nervioso periférico por vasculitis, o ataxia severa per ganglionopatía, o CIDP con afectación funcional severa, o déficit motor < 4/5, o ataxia severa)</label>
+
+</div>
+
+<!-- CNS -->
+
+<div class="item">
+<div class="item-label">Sistema Nervioso Central</div>
+
+<label class="option"><input type="radio" name="cns" value="0"> No afectación del Sistema nervioso central</label>
+<label class="option"><input type="radio" name="cns" value="10"> Afectación moderada del Sistema nervioso central (afectación de nervio craneal de origen central, o síndrome esclerosis múltiple-like con síntomas sensitivos puros, o afectación cognitiva confirmada)</label>
+
+<label class="option"><input type="radio" name="cns" value="15"> Afectación severa del Sistema nervioso central (vasculitis cerebral con ictus o AIT, o convulsiones, o mielitis transversa, o meningitis limfocítica, o síndrome esclerosis múltiple-like con afectación motora)</label>
+
+</div>
+
+<!-- Hematologic -->
+
+<div class="item">
+<div class="item-label">Afectación hematológica</div>
+
+<label class="option"><input type="radio" name="heme" value="0"> No citopenia autoinmune</label>
+<label class="option"><input type="radio" name="heme" value="2"> Citopenia autoinmune leve (Neutrófilos 1000-1500/mm3, o Hb 10-12g/dl o Plaquetas 100-150.000/mm3)</label>
+<label class="option"><input type="radio" name="heme" value="4"> Citopenia autoinmune moderada (Neutrófilos 500-1000/mm3, o Hb 8-10g/dl o Plaquetas 50-100.000/mm3)</label>
+<label class="option"><input type="radio" name="heme" value="6"> Citopenia autoinmune severa (Neutrófilos < 500/mm3, o Hb < 8g/dl o Plaquetas < 50.000/mm3)</label>
+
+</div>
+
+<!-- Biological -->
+
+<div class="item">
+<div class="item-label">Alteraciones biológicas</div>
+
+<label class="option"><input type="radio" name="bio" value="0"> Ausencia de cualquiera de las alteraciones siguientes</label>
+<label class="option"><input type="radio" name="bio" value="1"> Componente monoclonal, o complemento bajo (C3, C4 o CH50), o hipergammaglobulinemia, o IgG 16-20g/l</label>
+<label class="option"><input type="radio" name="bio" value="2"> Presencia de crioglobulinemia, o IgG >20g/l, o hipogammaglobulinemia de origen reciente (IgG < 5g/l)</label>
+
+</div>
+
+
+<button onclick="calculate()">Calcular ESSDAI</button>
+<button onclick="location.reload()">Reset</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let score=0;
+
+let selected=document.querySelectorAll('input[type=radio]:checked');
+
+selected.forEach(r=>{
+score+=parseInt(r.value);
+});
+
+let activity="";
+
+if(score<=4) activity="Baja actividad";
+else if(score<=13) activity="Moderada actividad";
+else activity="Elevada actividad";
+
+document.getElementById("result").innerHTML=
+"ESSDAI score: "+score+"<br>"+activity;
+
+}
+
+</script>
+
+</body>
+</html>
